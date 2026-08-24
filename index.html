@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โรงเรียนอบรมจราจร - งานโรงเรียนในฝัน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #3b82f6;
+            --accent: #60a5fa;
+            --bg-light: #f0f7ff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        header.hero {
+            padding: 140px 5% 80px;
+            background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #bfdbfe;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Container General */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* About / Event Details */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .detail-card {
+            background: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .detail-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .detail-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Activities Section */
+        .activities-section {
+            background: var(--white);
+            padding: 80px 0;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .activity-card {
+            background: var(--bg-light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .activity-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .activity-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .activity-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Schedule Section */
+        .schedule-box {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #e2e8f0;
+        }
+
+        .schedule-item {
+            display: flex;
+            gap: 2rem;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            align-items: center;
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-time {
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 120px;
+            font-size: 1.05rem;
+        }
+
+        .schedule-desc h4 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+        }
+
+        .schedule-desc p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gallery-item {
+            height: 220px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Register / Form Section */
+        .register-section {
+            background: var(--white);
+            padding: 80px 0;
+        }
+
+        .register-form-box {
+            background: var(--bg-light);
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: var(--white);
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-submit-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.9rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .form-submit-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Contact & Footer */
+        footer {
+            background: #0f172a;
+            color: var(--white);
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-content p {
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .discord-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #5865F2;
+            color: var(--white);
+            padding: 0.75rem 1.75rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .discord-btn:hover {
+            background-color: #4752c4;
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            border-top: 1px solid #1e293b;
+            padding-top: 20px;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            header.hero {
+                padding: 120px 20px 60px;
+            }
+            .schedule-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .schedule-time {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">
+            🚦 โรงเรียนอบรมจราจร
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">รายละเอียด</a></li>
+            <li><a href="#activities">กิจกรรมเด่น</a></li>
+            <li><a href="#schedule">กำหนดการ</a></li>
+            <li><a href="#gallery">แกลเลอรี</a></li>
+            <li><a href="#contact">ติดต่อ</a></li>
+        </ul>
+        <a href="#register" class="nav-btn">ลงทะเบียนเข้าร่วมงาน</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-badge">✨ งานโรงเรียนในฝัน ประจำปี 2026</div>
+        <h1>โรงเรียนอบรมจราจร</h1>
+        <p>เสริมสร้างความรู้ความเข้าใจเรื่องวินัยจราจรและความปลอดภัยบนท้องถนน สนุกสนานและได้สาระสำหรับนักเรียนและเยาวชนทุกคน</p>
+        <div class="hero-btns">
+            <a href="#register" class="btn-primary">ลงทะเบียนเข้าร่วมงาน</a>
+            <a href="#activities" class="btn-outline">ดูกิจกรรมเด่น</a>
+        </div>
+    </header>
+
+    <!-- รายละเอียดงาน -->
+    <section id="about" class="container">
+        <div class="section-title">
+            <h2>รายละเอียดงาน</h2>
+            <p>ข้อมูลเบื้องต้นเกี่ยวกับงานอบรมจราจรครั้งนี้</p>
+        </div>
+        <div class="details-grid">
+            <div class="detail-card">
+                <div class="icon">🎯</div>
+                <h3>วัตถุประสงค์</h3>
+                <p>มุ่งเน้นให้นักเรียนตระหนักถึงความปลอดภัยบนท้องถนน ปฏิบัติตามกฎจราจรได้อย่างถูกต้อง และลดอุบัติเหตุ</p>
+            </div>
+            <div class="detail-card">
+                <div class="icon">🏫</div>
+                <h3>สถานที่จัดงาน</h3>
+                <p>สนามฟุตบอลโรงเรียน บรรยากาศกว้างขวาง ปลอดภัย จัดเต็มซุ้มกิจกรรมความรู้</p>
+            </div>
+            <div class="detail-card">
+                <div class="icon">📅</div>
+                <h3>วันและเวลา</h3>
+                <p>เดือนหน้า วันศุกร์ เวลา 09.00 - 15.00 น. เตรียมตัวพบกับความสนุกและสาระจัดเต็ม</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- กิจกรรมเด่น -->
+    <section id="activities" class="activities-section">
+        <div class="section-title" style="padding-top: 1rem;">
+            <h2>กิจกรรมเด่น 3 อย่าง</h2>
+            <p>ไฮไลต์ความสนุกที่น้อง ๆ ห้ามพลาดเด็ดขาด</p>
+        </div>
+        <div class="activities-grid">
+            <div class="activity-card">
+                <div class="activity-icon">🚲</div>
+                <div class="activity-content">
+                    <h3>1. อบรมขับขี่ปลอดภัย</h3>
+                    <p>เรียนรู้ทักษะการขับขี่จักรยานและจักรยานยนต์อย่างถูกต้องตามกฎหมายและปลอดภัยจากผู้เชี่ยวชาญ</p>
+                </div>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🛑</div>
+                <div class="activity-content">
+                    <h3>2. จำลองสถานการณ์บนท้องถนน</h3>
+                    <p>จำลองเหตุการณ์จริงบนท้องถนน ฝึกการตัดสินใจและการปฏิบัติตนเมื่อเจอสัญญาณไฟและทางม้าลาย</p>
+                </div>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">📝</div>
+                <div class="activity-content">
+                    <h3>3. ทดสอบใบขับขี่จำลอง</h3>
+                    <p>ทดลองทำข้อสอบใบขับขี่และทดสอบทักษะภาคปฏิบัติจำลองสุดสนุก ลุ้นรับของรางวัลมากมาย</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- กำหนดการ -->
+    <section id="schedule" class="container">
+        <div class="section-title">
+            <h2>กำหนดการจัดงาน</h2>
+            <p>กำหนดการวันงานศุกร์หน้า (เวลา 09:00 - 15:00 น.)</p>
+        </div>
+        <div class="schedule-box">
+            <div class="schedule-item">
+                <div class="schedule-time">09.00 - 09.30 น.</div>
+                <div class="schedule-desc">
+                    <h4>พิธีเปิดงานอย่างเป็นทางการ</h4>
+                    <p>กล่าวต้อนรับและชี้แจงวัตถุประสงค์โดยคุณครูผู้รับผิดชอบโครงการ</p>
+                </div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">09.30 - 11.30 น.</div>
+                <div class="schedule-desc">
+                    <h4>กิจกรรมอบรมขับขี่ปลอดภัย & นิทรรศการจำลอง</h4>
+                    <p>เริ่มกิจกรรมฐานความรู้และจำลองสถานการณ์บนท้องถนน ณ สนามฟุตบอล</p>
+                </div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">11.30 - 13.00 น.</div>
+                <div class="schedule-desc">
+                    <h4>พักรับประทานอาหารกลางวัน</h4>
+                    <p>พักผ่อนตามอัธยาศัยและเยี่ยมชมซุ้มกิจกรรมพิเศษ</p>
+                </div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">13.00 - 14.30 น.</div>
+                <div class="schedule-desc">
+                    <h4>ทดสอบใบขับขี่จำลอง & เล่นเกมชิงรางวัล</h4>
+                    <p>สนุกสนานกับการทดสอบภาคปฏิบัติและรับของที่ระลึกสุดพิเศษ</p>
+                </div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">14.30 - 15.00 น.</div>
+                <div class="schedule-desc">
+                    <h4>ปิดงานและมอบเกียรติบัตร</h4>
+                    <p>สรุปกิจกรรมและถ่ายภาพหมู่เป็นที่ระลึกร่วมกัน</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="container" style="padding-top: 0;">
+        <div class="section-title">
+            <h2>แกลเลอรีภาพบรรยากาศ</h2>
+            <p>ภาพตัวอย่างบรรยากาศความสนุกสนานจากกิจกรรมที่ผ่านมา</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://marsdrivingcenter.in.th/wp-content/uploads/2024/10/48610-768x299.jpg" alt="Gallery 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://www.advanceppd.com/wp-content/uploads/2018/12/45491668_1978430418862676_2951407766675128320_n-1.jpg" alt="Gallery 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://marsdrivingcenter.in.th/wp-content/uploads/2024/10/48610-768x299.jpg" alt="Gallery 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://www.advanceppd.com/wp-content/uploads/2018/12/45491668_1978430418862676_2951407766675128320_n-1.jpg" alt="Gallery 4">
+            </div>
+        </div>
+    </section>
+
+    <!-- ลงทะเบียนเข้าร่วมงาน -->
+    <section id="register" class="register-section">
+        <div class="section-title" style="padding-top: 1rem;">
+            <h2>ลงทะเบียนเข้าร่วมงาน</h2>
+            <p>กรอกข้อมูลล่วงหน้าเพื่อเตรียมความพร้อมและรับสิทธิพิเศษในงาน</p>
+        </div>
+        <div class="register-form-box">
+            <form onsubmit="event.preventDefault(); alert('ลงทะเบียนสำเร็จ! แล้วพบกันในวันงานครับ 🎉');">
+                <div class="form-group">
+                    <label for="fullname">ชื่อ - นามสกุล</label>
+                    <input type="text" id="fullname" placeholder="ระบุชื่อและนามสกุลของคุณ" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-id">ชั้นเรียน / ระดับชั้น</label>
+                    <input type="text" id="student-id" placeholder="เช่น ม.4/1" required>
+                </div>
+                <div class="form-group">
+                    <label for="activity-select">กิจกรรมที่สนใจเข้าร่วมเป็นพิเศษ</label>
+                    <select id="activity-select">
+                        <option value="1">อบรมขับขี่ปลอดภัย</option>
+                        <option value="2">จำลองสถานการณ์บนท้องถนน</option>
+                        <option value="3">ทดสอบใบขับขี่จำลอง</option>
+                    </select>
+                </div>
+                <button type="submit" class="form-submit-btn">ลงทะเบียนเข้าร่วมงาน</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer & Contact -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h3>ติดต่อสอบถามเพิ่มเติม</h3>
+            <p>หากมีข้อสงสัยหรือต้องการสอบถามรายละเอียดเพิ่มเติม สามารถพูดคุยกับเราได้ผ่านช่องทาง Discord ของโรงเรียน</p>
+            <a href="https://discord.gg/DvYnmMksz" target="_blank" class="discord-btn">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                พูดคุยผ่าน Discord
+            </a>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 โรงเรียนอบรมจราจร - งานโรงเรียนในฝัน ม.4. สงวนลิขสิทธิ์ทุกประการ.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
